@@ -1,0 +1,49 @@
+<odoo>
+
+    <record id="view_stock_move_tree_custom" model="ir.ui.view">
+        <field name="name">stock.move.tree.custom</field>
+        <field name="model">stock.move</field>
+        <field name="arch" type="xml">
+            <tree string="Stock Moves">
+                <field name="picking_id"/>
+                <field name="origin"/>
+                <field name="reference"/>
+                <field name="product_id"/>
+                <field name="product_uom_qty"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="state_colored" widget="html"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_stock_move_reporting" model="ir.actions.act_window">
+        <field name="name">Stock Moves</field>
+        <field name="res_model">stock.move</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_stock_move_tree_custom"/>
+        <field name="context">{}</field>
+        <field name="domain">[]</field>
+    </record>
+
+    <record id="action_cancel_selected_moves" model="ir.actions.server">
+        <field name="name">Cancel Moves</field>
+        <field name="model_id" ref="stock.model_stock_move"/>
+        <field name="binding_model_id" ref="stock.model_stock_move"/>
+        <field name="state">code</field>
+        <field name="code">records.action_cancel_selected_moves()</field>
+        <field name="binding_view_types">tree</field>
+    </record>
+
+    <record id="action_cancel_reset_selected_moves" model="ir.actions.server">
+        <field name="name">Cancel and Reset to Draft</field>
+        <field name="model_id" ref="stock.model_stock_move"/>
+        <field name="binding_model_id" ref="stock.model_stock_move"/>
+        <field name="state">code</field>
+        <field name="code">records.action_cancel_and_reset_selected_moves()</field>
+        <field name="binding_view_types">tree</field>
+    </record>
+
+    <menuitem id="menu_stock_move_reporting" name="Stock Moves" parent="stock.menu_warehouse_report"
+              action="action_stock_move_reporting" sequence="3"/>
+</odoo>
