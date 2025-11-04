@@ -1,6 +1,6 @@
 {
     'name': 'Stock Move Cancel & Reset Actions',
-    'version': '18.0',
+    'version': '19.0.1',
     'summary': 'Cancel and Reset to Draft actions on Stock Moves for better inventory control.',
 
     'description': """

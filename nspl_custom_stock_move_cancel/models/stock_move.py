@@ -38,7 +38,7 @@ class StockMove(models.Model):
 
         for move in self:
             if move.state == 'done':
-                skipped.append(f'{move.name} (already done)')
+                skipped.append(f'{move.picking_id.name or move.reference or "Unnamed Move"} (already done)')
                 continue
 
             if move.state != 'cancel':
